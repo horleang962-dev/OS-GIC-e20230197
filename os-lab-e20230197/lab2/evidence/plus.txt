@@ -1,0 +1,11 @@
+# Plus - Find the lost file
+
+# Step 2: from mess/c, move and rename with one command (no cd)
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2/mess/c
+mv -- "../a/b/lost file.txt" ./found.txt
+
+# Step 3: from mess/a/b, copy found.txt into the third department (relative path only)
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2/mess/a/b
+cp -- ../../c/found.txt "../../../TechCorp/$third/"
+
+Count: I needed 3 ".." to reach the lab folder from mess/a/b (b -> a -> mess -> lab2).

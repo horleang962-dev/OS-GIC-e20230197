@@ -1,0 +1,32 @@
+# Lab 2 - Core 2 commands (THON LEANGHOR, e20230197)
+
+# Step 1: move file1 with a RELATIVE destination
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2/incoming
+mv -- "$file1" ../reports/
+
+# Step 2: move file2 with ABSOLUTE source and destination
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2
+mv -- "$OSLAB_WORKSPACE/lab2/incoming/$file2" "$OSLAB_WORKSPACE/lab2/reports/"
+
+# Step 3: copy both reports into the owner department (relative)
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2
+cp -- "reports/$file1" "reports/$file2" "TechCorp/$owner/"
+
+# Step 4: copy file1 into archive with a new name
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2
+cp -- "reports/$file1" "TechCorp/$owner/archive/first-original.txt"
+
+# Step 5: from the reader department, read the first report in the owner department
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2/TechCorp/Marketing
+cat "../$owner/$file1"
+cat "$OSLAB_WORKSPACE/lab2/TechCorp/$owner/$file1"
+
+# Step 6: my decision
+Decision: In step 3 I used RELATIVE paths, because I was already in the lab folder and
+reports/ and TechCorp/ are right below it, so the short paths are easy to read and type.
+An ABSOLUTE path would be better when I run the command from a different or unknown folder,
+or in a script, because it starts at / and points to the same place from anywhere.
+
+# Core 3: path error on purpose, from TechCorp/Marketing
+Error: cat: 'reports/audit notes.txt': No such file or directory
+Fix: ../../reports/audit notes.txt

@@ -1,0 +1,11 @@
+# Challenge - wildcard *
+# pwd: /home/gic-thon-leanghor/oslab-work/lab2
+cp -- reports/*.txt "TechCorp/$third/"
+
+Q1: Why does the command fail with quotes around *.txt?
+Quotes stop the shell from expanding *. So cp receives the literal name 'reports/*.txt',
+and no file has that exact name: "cp: cannot stat 'reports/*.txt': No such file or directory".
+
+Q2: Does the command copy reports/.hidden.txt? Why?
+No. The shell's * does not match names that start with a dot (hidden files),
+so .hidden.txt is not in the list that cp receives. It stays only in reports/.
